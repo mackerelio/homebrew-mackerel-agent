@@ -1,12 +1,12 @@
 class MackerelAgent < Formula
   homepage 'https://github.com/mackerelio/mackerel-agent'
-  version '0.87.3'
+  version '0.89.0'
   if Hardware::CPU.arm?
-    url 'https://github.com/mackerelio/mackerel-agent/releases/download/v0.87.3/mackerel-agent_darwin_arm64.zip'
-    sha256 'cd25802d1ccaca6dbb2f7b670c79bf28e83bb4d0da66a66fe09e1e058279e2c5'
+    url 'https://github.com/mackerelio/mackerel-agent/releases/download/v0.89.0/mackerel-agent_darwin_arm64.zip'
+    sha256 'b75ca59ebec9562c734431d3129674caa25109ec3236b2e417ffd49432cfc812'
   else
-    url 'https://github.com/mackerelio/mackerel-agent/releases/download/v0.87.3/mackerel-agent_darwin_amd64.zip'
-    sha256 'abb3f428d5b60cb837969586709fffe35f1a686daad17968252de3f0e3429df0'
+    url 'https://github.com/mackerelio/mackerel-agent/releases/download/v0.89.0/mackerel-agent_darwin_amd64.zip'
+    sha256 '137484fb38123835e30f2840140b03dc87ab6820ec1d5979e418c672adfd8eab'
   end
 
   head do
