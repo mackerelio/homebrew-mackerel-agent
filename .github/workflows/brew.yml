@@ -16,10 +16,18 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       if: github.event.client_payload
 
-    - run: brew install ./${{ github.event.client_payload.product }}.rb
+    - run: |
+        TEST_TAP=mackerelio/tap-test
+        TEST_TAP_DIR=$(brew --repository)/Library/Taps/mackerelio/homebrew-tap-test
+        mkdir -p $TEST_TAP_DIR
+        cp ./$PRODUCT.rb $TEST_TAP_DIR/
+        brew install --formula --build-from-source $TEST_TAP/$PRODUCT
+        rm -rf $TEST_TAP_DIR
+        brew untrust --formula $TEST_TAP/$PRODUCT
       if: github.event.client_payload
       env:
         HOMEBREW_DEVELOPER: true
+        PRODUCT: ${{ github.event.client_payload.product }}
 
     - uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
       if: github.event.client_payload
